@@ -1,0 +1,4 @@
+comparison,first_choice_positions,same_first_choice_pct,approx_kl_top40,expert_positions,expert_overlap_pct,all_ten_experts_equal_pct
+this engine vs official token by token,178279,98.02,0.0063,136122,97.83,80.40
+official token by token vs whole text,178279,97.96,0.0064,136122,97.79,79.96
+official whole text twice with different batches,178279,98.04,0.0063,136122,97.81,80.09

@@ -1,0 +1,232 @@
+{
+  "vision_metrics": {
+    "ttft_ms": 1412.8,
+    "decode_tok_s": 8.948,
+    "mtp_avg_accept": 1,
+    "prefix_reused": 0,
+    "cache_slots": [
+      416,
+      384
+    ],
+    "kv_pages": [
+      2,
+      2
+    ],
+    "ssd_delta_B": 684032,
+    "swap_B": 0
+  },
+  "ten_turn_metrics": [
+    {
+      "ttft_ms": 800.0,
+      "decode_tok_s": 13.367,
+      "mtp_avg_accept": 2.93,
+      "prefix_reused": 0,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 653.7,
+      "decode_tok_s": 14.786,
+      "mtp_avg_accept": 3.29,
+      "prefix_reused": 46,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 656.0,
+      "decode_tok_s": 13.494,
+      "mtp_avg_accept": 3,
+      "prefix_reused": 78,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 633.7,
+      "decode_tok_s": 15.722,
+      "mtp_avg_accept": 3.5,
+      "prefix_reused": 110,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 598.4,
+      "decode_tok_s": 14.73,
+      "mtp_avg_accept": 3.27,
+      "prefix_reused": 140,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 446.0,
+      "decode_tok_s": 11.602,
+      "mtp_avg_accept": 2.67,
+      "prefix_reused": 168,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 395.4,
+      "decode_tok_s": 14.27,
+      "mtp_avg_accept": 3.22,
+      "prefix_reused": 185,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 556.0,
+      "decode_tok_s": 10.185,
+      "mtp_avg_accept": 2.33,
+      "prefix_reused": 200,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 327.8,
+      "decode_tok_s": 15.599,
+      "mtp_avg_accept": 3.57,
+      "prefix_reused": 223,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    },
+    {
+      "ttft_ms": 515.4,
+      "decode_tok_s": 15.455,
+      "mtp_avg_accept": 3.44,
+      "prefix_reused": 233,
+      "cache_slots": [
+        416,
+        384
+      ],
+      "kv_pages": [
+        2,
+        2
+      ],
+      "ssd_delta_B": 684032,
+      "swap_B": 0
+    }
+  ],
+  "after_long_context": {
+    "kv_capacity_tokens": 270336,
+    "prefix_cached_tokens": 262160,
+    "node1": {
+      "resident_B": 114606143232,
+      "avail_B": 3493253120,
+      "ssd_delta_B": 196608,
+      "swap_B": 0,
+      "cache_slots": 192,
+      "cache_hit_pct": 3.07587,
+      "hits": 102700,
+      "misses": 3236198,
+      "bypasses": 3028717
+    },
+    "node2": {
+      "resident_B": 115849297152,
+      "avail_B": 3168309248,
+      "ssd_delta_B": 487424,
+      "swap_B": 0,
+      "cache_slots": 192,
+      "cache_hit_pct": 3.12447,
+      "hits": 114617,
+      "misses": 3553755,
+      "bypasses": 3337418
+    }
+  },
+  "after_ten_turns": {
+    "kv_capacity_tokens": 16384,
+    "prefix_cached_tokens": 254,
+    "node1": {
+      "resident_B": 114606143232,
+      "avail_B": 3289604096,
+      "ssd_delta_B": 196608,
+      "swap_B": 0,
+      "cache_slots": 416,
+      "cache_hit_pct": 4.33907,
+      "hits": 151670,
+      "misses": 3343778,
+      "bypasses": 3093170
+    },
+    "node2": {
+      "resident_B": 115849297152,
+      "avail_B": 3290439680,
+      "ssd_delta_B": 487424,
+      "swap_B": 0,
+      "cache_slots": 384,
+      "cache_hit_pct": 4.40931,
+      "hits": 169636,
+      "misses": 3677583,
+      "bypasses": 3413554
+    }
+  }
+}

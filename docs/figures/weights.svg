@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 369" width="920" height="369" role="img" aria-label="Where the expert bytes went">
+<rect width="100%" height="100%" fill="#f7f9fc" rx="16"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="32" y="43" font-size="26" fill="#13294a" font-weight="700" text-anchor="start">Where the expert bytes went</text>
+<text x="32" y="71" font-size="17" fill="#48627e" font-weight="400" text-anchor="start">Decimal GB across all routed text experts   /   original and packed sizes</text>
+<text x="32" y="128" font-size="18" fill="#13294a" font-weight="400" text-anchor="start">W1 codes</text>
+<rect x="180.00" y="111" width="395.00" height="21" rx="3" fill="#d8e1ef"/>
+<rect x="180.00" y="111" width="383.61" height="21" rx="3" fill="#3456a4"/>
+<text x="600" y="128" font-size="17" fill="#13294a" font-weight="400" text-anchor="start">101.469 → 98.543</text>
+<text x="884" y="128" font-size="17" fill="#047467" font-weight="700" text-anchor="end">2.9% less</text>
+<text x="32" y="182" font-size="18" fill="#13294a" font-weight="400" text-anchor="start">W2 codes</text>
+<rect x="180.00" y="165" width="395.00" height="21" rx="3" fill="#d8e1ef"/>
+<rect x="180.00" y="165" width="335.59" height="21" rx="3" fill="#3456a4"/>
+<text x="600" y="182" font-size="17" fill="#13294a" font-weight="400" text-anchor="start">101.469 → 86.206</text>
+<text x="884" y="182" font-size="17" fill="#047467" font-weight="700" text-anchor="end">15.0% less</text>
+<text x="32" y="236" font-size="18" fill="#13294a" font-weight="400" text-anchor="start">W1 scales</text>
+<rect x="180.00" y="219" width="395.00" height="21" rx="3" fill="#d8e1ef"/>
+<rect x="180.00" y="219" width="104.26" height="21" rx="3" fill="#3456a4"/>
+<text x="600" y="236" font-size="17" fill="#13294a" font-weight="400" text-anchor="start">6.342 → 1.674</text>
+<text x="884" y="236" font-size="17" fill="#047467" font-weight="700" text-anchor="end">73.6% less</text>
+<text x="32" y="290" font-size="18" fill="#13294a" font-weight="400" text-anchor="start">W2 scales</text>
+<rect x="180.00" y="273" width="395.00" height="21" rx="3" fill="#d8e1ef"/>
+<rect x="180.00" y="273" width="51.66" height="21" rx="3" fill="#3456a4"/>
+<text x="600" y="290" font-size="17" fill="#13294a" font-weight="400" text-anchor="start">6.342 → 0.829</text>
+<text x="884" y="290" font-size="17" fill="#047467" font-weight="700" text-anchor="end">86.9% less</text>
+<text x="32" y="342" font-size="16" fill="#48627e" font-weight="400" text-anchor="start">Each bar starts at 100% of its own original size. Directories add 0.00236 GB.</text>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+build,test,right,total,pct,official_pct,difference_low,difference_high,reading
+g3,80 hard questions,67,80,83.75,88.75,-10.9,0.2,cannot tell
+g3,GSM8K,1288,1319,97.65,,,,no official run
+g3,questions on one text of 1020000 tokens,23,25,92.00,,,,a known error cannot be ruled out
+g3,asked again: three-vowel paragraph,15,16,93.75,,,,the other one looped
+g3,asked again: multiple choice in another language,14,16,87.50,,,,
+g3,asked again: multiple choice in science,11,16,68.75,,,,cannot tell

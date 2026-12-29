@@ -1,0 +1,9 @@
+build,workload,users,tokens,seconds,tok_s,lowest,highest,rounds,note
+g3,short answers of 160 tokens,1,,,36.5,30.9,40.7,6,sending computer busy with other work
+g3,short answers of 160 tokens,4,,,96.9,92.6,101.5,4,sending computer busy with other work
+g3,short answers of 160 tokens,16,,,200.0,196.9,203.0,2,sending computer busy with other work
+g3,short answers of 160 tokens,32,,,276.0,276.0,276.0,1,sending computer busy with other work
+g3,six hard questions,1,45525,1356.47,33.56,,,1,one at a time
+g3,80 hard questions while all users were busy,32,,1998.36,253.44,,,1,first 33 minutes
+g3,80 hard questions from start to end,32,1601728,10690.47,149.83,,,1,includes the looping answer
+g3,80 hard questions without the looping answer,32,1346728,10690.47,125.97,,,1,255000 looping tokens removed and the time kept

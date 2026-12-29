@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NemoChonk-422B Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar: Conversations -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <button id="btn-new-chat" class="btn-primary full-width">+ New chat</button>
+        <input id="chat-search" type="search" class="search-input" placeholder="Search chats..." />
+      </div>
+      <div id="chat-list" class="chat-list"></div>
+      <div class="sidebar-footer">
+        <button id="btn-export-chat" class="btn-ghost sm" title="Export chat as JSON">Export JSON</button>
+        <button id="btn-export-md" class="btn-ghost sm" title="Export chat as Markdown">Export MD</button>
+        <button id="btn-import-chat" class="btn-ghost sm" title="Import chat from JSON">Import</button>
+        <input id="file-import-json" type="file" accept=".json" hidden />
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-pane">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-toggle-sidebar" class="icon-btn" title="Toggle sidebar">☰</button>
+          <div class="brand">
+            <span id="status-dot" class="status-dot offline"></span>
+            <span class="brand-name">NemoChonk-Flash-422B</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="API Mode">
+            <button id="mode-chat" class="seg-btn active" data-mode="chat">Chat</button>
+            <button id="mode-raw" class="seg-btn" data-mode="completions">Completions</button>
+          </div>
+        </div>
+
+        <div class="topbar-center" id="telemetry-bar" title="Live DGX Spark status">
+          <span class="pill" id="tel-rdma">Connecting...</span>
+          <span class="pill" id="tel-kv">KV: —</span>
+          <span class="pill" id="tel-cache">Cache: —</span>
+          <span class="pill" id="tel-ram">Free: —</span>
+          <span class="pill" id="tel-swap">Swap: —</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-theme" class="icon-btn" title="Toggle theme">◐</button>
+          <button id="btn-toggle-settings" class="btn-ghost sm" title="Settings, tools and JSON">⚙ Settings</button>
+        </div>
+      </header>
+
+      <!-- Messages Viewport (Chat Mode) -->
+      <section id="chat-viewport" class="messages-viewport">
+        <div id="messages-container" class="messages-container"></div>
+      </section>
+
+      <!-- Raw Completions Mode Viewport -->
+      <section id="completions-viewport" class="completions-viewport hidden">
+        <div class="comp-grid">
+          <div class="comp-box">
+            <div class="comp-label">Prompt (raw text completion)</div>
+            <textarea id="comp-prompt" class="comp-textarea" placeholder="Enter a text prefix..."></textarea>
+            <div class="comp-actions">
+              <button id="btn-comp-run" class="btn-primary">Complete</button>
+              <button id="btn-comp-stop" class="btn-danger hidden">Stop</button>
+              <button id="btn-comp-clear" class="btn-ghost">Clear</button>
+              <span id="comp-metrics" class="muted"></span>
+            </div>
+          </div>
+          <div class="comp-box">
+            <div class="comp-label">Output</div>
+            <pre id="comp-output" class="comp-output"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Composer -->
+      <footer id="composer-wrap" class="composer-wrap">
+        <div id="attachments-preview" class="attachments-preview hidden"></div>
+        <div class="composer-box" id="drop-zone">
+          <textarea id="prompt-input" rows="1" placeholder="Message, paste an image or attach a file. Shift+Enter for a new line"></textarea>
+          <div class="composer-toolbar">
+            <div class="toolbar-left">
+              <button id="btn-attach-img" class="icon-btn" title="Upload image (Pixtral Vision)">🖼</button>
+              <input id="file-img-input" type="file" accept="image/*" multiple hidden />
+              <button id="btn-attach-doc" class="icon-btn" title="Attach text or source code">📄</button>
+              <input id="file-doc-input" type="file" accept=".txt,.md,.py,.js,.ts,.tsx,.jsx,.json,.csv,.log,.c,.cpp,.h,.hpp,.cu,.cuh,.rs,.go,.java,.html,.css,.xml,.yaml,.yml,.sh,.sql" multiple hidden />
+
+              <label class="inline-select" title="V15 Reasoning effort (reasoning_effort)">
+                <span>Reasoning:</span>
+                <select id="quick-effort">
+                  <option value="low">low</option>
+                  <option value="max">max</option>
+                  <option value="high" selected>high</option>
+                </select>
+              </label>
+
+              <span id="composer-badges" class="composer-badges"></span>
+            </div>
+
+            <div class="toolbar-right">
+              <span id="live-tok-stat" class="muted"></span>
+              <button id="btn-stop" class="btn-danger hidden">■ Stop</button>
+              <button id="btn-send" class="btn-primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Collapsible Settings & Tools Drawer -->
+    <aside id="settings-drawer" class="settings-drawer collapsed">
+      <div class="drawer-header">
+        <h3>Model settings</h3>
+        <div class="drawer-header-actions">
+          <button id="btn-reset-params" class="btn-ghost sm">Reset</button>
+          <button id="btn-close-settings" class="icon-btn">✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <!-- System Prompt (strictly empty by default!) -->
+        <div class="field-group">
+          <label for="param-system">System Prompt (optional)</label>
+          <textarea id="param-system" rows="3" placeholder="Leave blank for no system prompt"></textarea>
+        </div>
+
+        <!-- Core Generation Params -->
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="param-effort">reasoning_effort</label>
+            <select id="param-effort">
+              <option value="low">low</option>
+              <option value="max">max</option>
+              <option value="high" selected>high</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="param-max-tokens">max_tokens</label>
+            <input id="param-max-tokens" type="number" min="1" max="8192" step="64" value="4096" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="param-temp">temperature</label>
+            <div class="row-gap">
+              <button id="btn-greedy" class="chip-btn" type="button">0.0 Greedy</button>
+              <span id="val-temp" class="mono">0.6</span>
+            </div>
+          </div>
+          <input id="param-temp" type="range" min="0" max="2" step="0.05" value="0.6" />
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="param-top-p">top_p</label>
+            <input id="param-top-p" type="number" min="0.01" max="1" step="0.01" value="0.95" />
+          </div>
+          <div class="field-group">
+            <label for="param-top-k">top_k (0=off)</label>
+            <input id="param-top-k" type="number" min="0" max="256" step="1" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="param-min-p">min_p (0=off)</label>
+            <input id="param-min-p" type="number" min="0" max="1" step="0.01" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="param-rep-pen">repetition_penalty</label>
+            <input id="param-rep-pen" type="number" min="0.5" max="2" step="0.05" value="1.0" />
+          </div>
+          <div class="field-group">
+            <label for="param-pres-pen">presence_penalty</label>
+            <input id="param-pres-pen" type="number" min="-2" max="2" step="0.1" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="param-freq-pen">frequency_penalty</label>
+            <input id="param-freq-pen" type="number" min="-2" max="2" step="0.1" value="0" />
+          </div>
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="param-seed">seed (blank for random)</label>
+            <input id="param-seed" type="number" placeholder="e.g. 42" />
+          </div>
+          <div class="field-group checkbox-group">
+            <label><input id="param-stream" type="checkbox" checked /> Streaming (SSE)</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="param-stop">stop strings (optional)</label>
+          <textarea id="param-stop" rows="2" placeholder="One stop sequence per line"></textarea>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- JSON Structured Output -->
+        <div class="field-group">
+          <label for="param-rf-type">Structured output (response_format)</label>
+          <select id="param-rf-type">
+            <option value="text">Plain text (text)</option>
+            <option value="json_object">JSON object (json_object)</option>
+            <option value="json_schema">JSON Schema (json_schema)</option>
+          </select>
+        </div>
+        <div id="rf-schema-wrap" class="hidden">
+          <div class="field-group">
+            <label for="param-rf-name">Schema name</label>
+            <input id="param-rf-name" type="text" value="response" />
+          </div>
+          <div class="field-group">
+            <label for="param-rf-schema">JSON Schema definition</label>
+            <textarea id="param-rf-schema" rows="5" class="mono-area" placeholder='{"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"]}'></textarea>
+            <div id="rf-schema-err" class="err-text"></div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Mistral V15 Native Tool Calling -->
+        <div class="field-group checkbox-group">
+          <label><input id="param-tools-enable" type="checkbox" /> Enable tool calls</label>
+        </div>
+        <div id="tools-config-wrap" class="hidden">
+          <div class="field-group">
+            <label for="param-tool-choice">tool_choice</label>
+            <select id="param-tool-choice">
+              <option value="auto">auto</option>
+              <option value="required">required</option>
+              <option value="none">none</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="label-row">
+              <label for="param-tools-json">Tools JSON array (OpenAI format)</label>
+              <button id="btn-insert-tool-example" class="chip-btn" type="button">Load example</button>
+            </div>
+            <textarea id="param-tools-json" rows="7" class="mono-area" placeholder='[{"type":"function","function":{"name":"...","description":"...","parameters":{"type":"object","properties":{}}}}]'></textarea>
+            <div id="tools-json-err" class="err-text"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightbox-img" alt="preview" />
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

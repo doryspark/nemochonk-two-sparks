@@ -1,0 +1,437 @@
+{
+  "reruns": [
+    {
+      "case": "P32",
+      "expanded_budget": 4096,
+      "expanded_pass": true,
+      "expanded_finish": "stop",
+      "expanded_tokens": 242
+    },
+    {
+      "case": "hcode_02",
+      "expanded_budget": 16384,
+      "expanded_pass": true,
+      "expanded_finish": "stop",
+      "expanded_tokens": 3212
+    },
+    {
+      "case": "hcode_07",
+      "expanded_budget": 16384,
+      "expanded_pass": true,
+      "expanded_finish": "stop",
+      "expanded_tokens": 7019
+    },
+    {
+      "case": "hcode_13",
+      "expanded_budget": 16384,
+      "expanded_pass": true,
+      "expanded_finish": "stop",
+      "expanded_tokens": 12547
+    },
+    {
+      "case": "hcode_14",
+      "expanded_budget": 16384,
+      "expanded_pass": true,
+      "expanded_finish": "stop",
+      "expanded_tokens": 7789
+    }
+  ],
+  "paired": {
+    "single_off": {
+      "wall_s": 464.03,
+      "items": [
+        {
+          "id": "hcode_01",
+          "passed": true,
+          "comp_tokens": 1594,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 1593,
+          "mtp_depth": 0
+        },
+        {
+          "id": "hcode_03",
+          "passed": true,
+          "comp_tokens": 799,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 798,
+          "mtp_depth": 0
+        },
+        {
+          "id": "hcode_05",
+          "passed": true,
+          "comp_tokens": 512,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 511,
+          "mtp_depth": 0
+        },
+        {
+          "id": "hmath_01",
+          "passed": true,
+          "comp_tokens": 176,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 175,
+          "mtp_depth": 0
+        },
+        {
+          "id": "hmath_04",
+          "passed": true,
+          "comp_tokens": 744,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 743,
+          "mtp_depth": 0
+        },
+        {
+          "id": "hlogic_01",
+          "passed": true,
+          "comp_tokens": 136,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 135,
+          "mtp_depth": 0
+        }
+      ]
+    },
+    "single_on": {
+      "wall_s": 276.09,
+      "items": [
+        {
+          "id": "hcode_01",
+          "passed": true,
+          "comp_tokens": 1061,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 373,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hcode_03",
+          "passed": true,
+          "comp_tokens": 884,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 322,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hcode_05",
+          "passed": true,
+          "comp_tokens": 371,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 125,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hmath_01",
+          "passed": true,
+          "comp_tokens": 180,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 67,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hmath_04",
+          "passed": true,
+          "comp_tokens": 864,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 281,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hlogic_01",
+          "passed": true,
+          "comp_tokens": 137,
+          "finish_reason": "stop",
+          "max_batch_seen": 1,
+          "paired_2way_steps": 0,
+          "solo_steps": 47,
+          "mtp_depth": 3
+        }
+      ]
+    },
+    "batch2_on": {
+      "wall_s": 281.21,
+      "items": [
+        {
+          "id": "hcode_01",
+          "passed": true,
+          "comp_tokens": 1463,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 216,
+          "solo_steps": 330,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hcode_03",
+          "passed": true,
+          "comp_tokens": 609,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 216,
+          "solo_steps": 0,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hcode_05",
+          "passed": true,
+          "comp_tokens": 371,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 64,
+          "solo_steps": 60,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hmath_01",
+          "passed": true,
+          "comp_tokens": 171,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 64,
+          "solo_steps": 1,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hmath_04",
+          "passed": true,
+          "comp_tokens": 1181,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 50,
+          "solo_steps": 328,
+          "mtp_depth": 3
+        },
+        {
+          "id": "hlogic_01",
+          "passed": true,
+          "comp_tokens": 136,
+          "finish_reason": "stop",
+          "max_batch_seen": 2,
+          "paired_2way_steps": 50,
+          "solo_steps": 1,
+          "mtp_depth": 3
+        }
+      ]
+    }
+  },
+  "repeats": {
+    "auto": {
+      "hcode_02": {
+        "counts": [
+          2048,
+          2048,
+          1816
+        ],
+        "distinct": 3
+      },
+      "hmath_03": {
+        "counts": [
+          1024,
+          1024,
+          1024
+        ],
+        "distinct": 3
+      },
+      "hlogic_02": {
+        "counts": [
+          199,
+          197,
+          197
+        ],
+        "distinct": 2
+      }
+    },
+    "canonical_e2m1": {
+      "hcode_02": {
+        "counts": [
+          1882,
+          2048,
+          2048
+        ],
+        "distinct": 3
+      },
+      "hmath_03": {
+        "counts": [
+          1024,
+          1024,
+          1024
+        ],
+        "distinct": 3
+      },
+      "hlogic_02": {
+        "counts": [
+          199,
+          199,
+          199
+        ],
+        "distinct": 1
+      }
+    }
+  },
+  "overlap_counts": [
+    [
+      2528,
+      1891
+    ],
+    [
+      4096,
+      3467
+    ],
+    [
+      592,
+      538
+    ],
+    [
+      2016,
+      1503
+    ],
+    [
+      381,
+      385
+    ],
+    [
+      2598,
+      2795
+    ],
+    [
+      179,
+      171
+    ],
+    [
+      1527,
+      1456
+    ],
+    [
+      1490,
+      2011
+    ],
+    [
+      925,
+      1065
+    ],
+    [
+      567,
+      510
+    ],
+    [
+      432,
+      657
+    ],
+    [
+      132,
+      138
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      403,
+      409
+    ],
+    [
+      393,
+      659
+    ],
+    [
+      173,
+      176
+    ],
+    [
+      338,
+      420
+    ],
+    [
+      152,
+      151
+    ],
+    [
+      246,
+      245
+    ],
+    [
+      148,
+      154
+    ],
+    [
+      209,
+      192
+    ],
+    [
+      141,
+      132
+    ],
+    [
+      126,
+      126
+    ],
+    [
+      205,
+      200
+    ],
+    [
+      350,
+      245
+    ],
+    [
+      201,
+      196
+    ],
+    [
+      241,
+      236
+    ],
+    [
+      267,
+      216
+    ],
+    [
+      235,
+      231
+    ]
+  ],
+  "cpu_check": {
+    "prompt_len": 29,
+    "comparisons": {
+      "engine_canon_vs_ref_fp32sq": {
+        "router_flips": 13,
+        "logits_rel_l2": 0.05397282943229123,
+        "top1": true
+      },
+      "engine_canon_vs_ref_bf16mid": {
+        "router_flips": 13,
+        "logits_rel_l2": 0.041677430790141676,
+        "top1": true
+      },
+      "engine_auto_vs_ref_fp32sq": {
+        "router_flips": 17,
+        "logits_rel_l2": 0.06899610534690989,
+        "top1": true
+      },
+      "ref_fp32sq_vs_ref_bf16mid": {
+        "router_flips": 10,
+        "logits_rel_l2": 0.05831795291172137,
+        "top1": true
+      }
+    }
+  }
+}

@@ -20,10 +20,22 @@ Figures come from each project's own page, read on **29 December 2026**. Prompts
 
 [JordiPosthumus](https://github.com/JordiPosthumus/spark-nemochonk) runs the original weights on three systems. We found no speed on its front page.
 
+## Reading long prompts
+
+Prompt tokens per second, original weights only. Lengths are approximate.
+
+| Prompt | This project, 2× GB10 | Others, 4× Spark |
+|---|---:|---|
+| 32K | 2,042 | 2,627–2,641 at 37K (BKF-Gitty), 2,773 at 32K (cswenor) |
+| 120K | 2,027 at 128K | 2,132 (getrefined) |
+| 256K | 1,995 | 2,448 (BKF-Gitty) |
+
+Our figures at all lengths are in the [R10 report](r10.md#reading-a-prompt).
+
 ## Where others do better
 
 - **One user.** Four systems, or smaller weights, are faster.
-- **Long prompts.** We read about 1,570 tok/s at one million tokens. Four-system projects report 2,200 to 3,050 at 256K to 507K.
+- **Long prompts.** Four systems read faster at every length above. BKF-Gitty also reports 2,211 tok/s at 507K. We read about 1,570 at one million, and have no result in between.
 - **Installation.** Most build on vLLM and load the released weights directly. This one needs its own weight files, and nobody else has installed it yet.
 - **Repeated measurements.** BKF-Gitty reports ranges over six cold starts. Most of our speeds are single runs.
 - **Task coverage.** getrefined scores 130 tool-call cases and 120 coding tasks. We have no comparable test.

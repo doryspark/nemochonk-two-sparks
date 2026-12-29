@@ -17,6 +17,10 @@ def check():
             rate = float(r["tokens"]) / float(r["seconds"])
             if abs(rate - float(r["tok_s"])) > 0.01:
                 problems.append(f"speed: {r['workload']}: {rate:.2f}")
+    for r in rows("prefill.csv"):
+        rate = int(r["prompt_tokens"]) / float(r["seconds"])
+        if abs(rate - float(r["tok_s"])) > 0.6:
+            problems.append(f"prefill: {r['prompt_tokens']}: {rate:.1f}")
     for r in rows("quality.csv"):
         pct = 100 * int(r["right"]) / int(r["total"])
         if abs(pct - float(r["pct"])) > 0.006:
@@ -28,7 +32,7 @@ def check():
 
 
 def main():
-    for name in ("agreement.csv", "speed.csv", "quality.csv", "checks.csv"):
+    for name in ("agreement.csv", "speed.csv", "prefill.csv", "quality.csv", "checks.csv"):
         table = rows(name)
         print(f"\n{name}")
         for r in table:

@@ -10,12 +10,13 @@ This project runs **Mistral 5 NemoChonk Flash 422B-A24B Preview** on two 128 GB 
 | One user | **34 tok/s** | Six hard questions, answers of any length |
 | 32 users, all busy | **253 tok/s** in total | First 33 minutes of an 80-question run, about 8 tok/s each |
 | 32 users, whole run | **126 tok/s** in total | Same run from the first question to the last answer, 2 h 58 min |
+| Reading a prompt | **about 2,000 tok/s** | 8K to 256K tokens, build g4. [All lengths](docs/r10.md#reading-a-prompt) |
 | Longest prompt | **1.02 million tokens** | Read in 651 s, then 23 of 25 questions right. [Read the caveat](docs/r10-known-issues.md#the-million-token-result) |
 | GSM8K | **97.65%** | 1,288 of 1,319. No official run for comparison |
 
-**The speeds above include two optional files missing from this repository** (`head_dirs.bin` and `draft_head.bin`). In a [separate short test](r10/README.md#two-optional-files-that-are-not-included) with 160 tokens per answer, generation without them was 20% slower for one user and 7% slower for 32 users. The slowdown for the longer answers above has not been measured.
+**The output speeds above include two optional files missing from this repository** (`head_dirs.bin` and `draft_head.bin`). In a [separate short test](r10/README.md#two-optional-files-that-are-not-included) with 160 tokens per answer, generation without them was 20% slower for one user and 7% slower for 32 users. The slowdown for the longer answers above has not been measured.
 
-**The table above shows results from build g3.** Its successor g4 fixes eleven errors, three of them confirmed fixed on hardware and the rest only in simulation. g4 gave identical output on all 178,279 comparison positions and on the six hard questions, at the same single-user speed. The 32-user speeds, the million-token test and GSM8K have no completed g4 result.
+**Apart from the prompt speed at 8K to 256K, the table above shows results from build g3.** Its successor g4 fixes eleven errors, three of them confirmed fixed on hardware and the rest only in simulation. g4 gave identical output on all 178,279 comparison positions and on the six hard questions, at the same single-user speed. The 32-user speeds, the million-token test and GSM8K have no completed g4 result.
 
 **Not ready for many users.** Memory is very tight, and problems remain when it runs short. They are listed in [known issues](docs/r10-known-issues.md).
 

@@ -2,7 +2,7 @@
 
 This project runs **Mistral 5 NemoChonk Flash 422B-A24B Preview** on two 128 GB GB10 desktops (the DGX Spark platform). The released weights are kept bit for bit: nothing is pruned and nothing is quantized further. We then compared it with Mistral's own vLLM fork on 2× B200, position by position.
 
-> **Experimental.** The [complete engine source](r10/) is here, with build instructions. It compiles, but nobody has yet installed it on other machines. [What has and has not been tested](#what-is-here-and-what-is-missing)
+> **Experimental.** The [complete engine source](r10/) is here, with build instructions. We built it from this repository and ran it on our two systems, with weight files we had prepared earlier. Nobody has yet installed it on other machines. [What has and has not been tested](#what-is-here-and-what-is-missing)
 
 | | Result | Conditions |
 |---|---|---|
@@ -60,10 +60,10 @@ Projects that use four systems, or quantize the weights further, are **faster fo
 
 | Part | State |
 |---|---|
-| [R10 engine](r10/) (build g4) | Complete source. Its GPU instructions are identical to those of the g4 build we tested |
+| [R10 engine](r10/) (build g4) | Complete source. Built from here, it loaded in 278 seconds and gave the same tokens as the accepted g4 build in all 46 comparison answers |
 | [Front end](r10/README.md#4-start-the-front-end) | Installed from nothing and started. It uses Mistral's vLLM fork unchanged |
 | [Lossless weight packer](packing/) | From R04. Its recorded output size equals that of the files R10 loads. This cleaned-up version has **not yet been run** on the full checkpoint |
-| Two small helper files for speed | **Not included.** The engine works without them, but more slowly |
+| Two small helper files for speed | **Not included.** Without them, writing was [7% to 20% slower](r10/README.md#two-optional-files-that-are-not-included) in a short test |
 | Installation by somebody else, start to finish | **Never tested** |
 | [R04](engine_v4/) and [R05](engine_v5/) engines | For reference only. Much slower, and without the R10 fixes |
 

@@ -2,9 +2,11 @@
 
 Source of build **g4**, with instructions for building and starting it.
 
-> **What has been tested.** The engine compiles on both of our systems from a new folder. Its 355 GPU functions have exactly the same instructions as the g4 build we tested. The CPU code differs only in two neighbouring instructions that swapped places without a change in effect. The front end was installed from nothing and started.
+> **What has been tested.** The engine compiles on both of our systems from a new folder. Its 355 GPU functions have exactly the same instructions as the g4 build we tested. The CPU code differs only in two neighbouring instructions that swapped places without a change in effect. The front end was installed from nothing.
 >
-> **What has not.** Nobody has installed the whole system on other machines. The weight packer has not been run on the full checkpoint in this form, and the start script for the engine has not been used to load the model. Expect to solve some problems yourself.
+> We then followed steps 2 to 4 below on our own two systems. The model loaded in 278 seconds with all 77,432 tensor keys checked. All 46 comparison answers had the same tokens as those of the accepted g4 build. Text, JSON, tool and picture requests worked.
+>
+> **What has not.** Nobody has installed the whole system on other machines. That run used weight files we had prepared earlier: the weight packer (step 1) has not been run on the full checkpoint in this form. The long tests for stability and quality were not repeated with this build. Expect to solve some problems yourself.
 
 Read the [known issues](../docs/r10-known-issues.md) first.
 
@@ -89,7 +91,18 @@ The published speeds used two small helper files made from the model and recorde
 | `head_dirs.bin` | The output layer is computed completely |
 | `draft_head.bin` | Drafts use the complete output layer |
 
-**Expect lower speeds than in the report without them.** We have not measured how much. The formats are described in `nc422_r10.cu`, in `head_dirs` and `init_draft_head`.
+**Expect lower speeds than in the report without them.** We measured both cases with this build, and the answers in the comparison above were made without the files:
+
+| Users | Without, tok/s | With, tok/s | Difference |
+|---:|---:|---:|---:|
+| 1 | 29.3 | 36.7 | -20% |
+| 4 | 82.1 | 97.2 | -16% |
+| 16 | 185.4 | 200.0 | -7% |
+| 32 | 257.7 | 276.7 | -7% |
+
+This was one short run of each: 160 tokens per answer, sent directly to the engine, temperature 1. Do not compare these numbers with the speed table in the report, which used longer answers through the front end.
+
+The formats are described in `nc422_r10.cu`, in `head_dirs` and `init_draft_head`.
 
 ## Test without a GPU
 

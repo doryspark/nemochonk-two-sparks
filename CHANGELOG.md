@@ -5,7 +5,7 @@
 - [Method and results](docs/r10.md), including a comparison with the official engine on 2× B200 over 178,279 positions.
 - Up to 32 users, pictures, tool calls, contexts of up to one million tokens and the official vLLM front end.
 - [Known issues](docs/r10-known-issues.md) lists eleven errors in the measured build g3, how far their fixes in g4 were tested, and what is still open.
-- [Engine source](r10/) of build g4, with build and start scripts. Two helper files that only affect speed are not included.
+- [Engine source](r10/) of build g4, with build and start scripts. Built from this repository and run on our two systems. Two helper files that only affect speed are not included.
 
 ## R05 · Concurrency and context sharding
 

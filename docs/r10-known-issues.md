@@ -31,7 +31,7 @@ The score of 23 of 25 comes from **g3**. The other two answers reached the outpu
 
 ## Still open in g4
 
-**Reviews are not finished.** The latest one listed 23 more items, and g4 was not changed for any of them. By reading the code we checked 17. We found no case that gives a wrong answer silently with default settings. The other six are still unchecked.
+**Reviews are not finished.** The latest one listed 23 more items, and g4 was not changed for any of them. By reading the code we checked 19. We found no case that gives a wrong answer silently with default settings. The other four are still unchecked.
 
 | Situation | Effect |
 |---|---|
@@ -44,6 +44,7 @@ The score of 23 of 25 comes from **g3**. The other two answers reached the outpu
 | Prompts of 1,048,568 to 1,048,575 tokens | Returns an error |
 | Follow-up turn after a long answer | The previous answer is read again, so it takes longer |
 | Many users for days | SSD writes may be heavy. We have not measured them over a long period |
+| Free memory falls below 1,536 MiB, or any swap is used | The engine stops itself on purpose. All requests fail until it is loaded again |
 | Either system or the front-end computer stops | Service stops. Reloading the engine takes about five minutes |
 
 ## Limits of the evidence

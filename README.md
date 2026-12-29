@@ -2,7 +2,7 @@
 
 This project runs **Mistral 5 NemoChonk Flash 422B-A24B Preview** on two 128 GB GB10 desktops (the DGX Spark platform). The released weights are kept bit for bit: nothing is pruned and nothing is quantized further. We then compared it with Mistral's own vLLM fork on 2× B200, position by position.
 
-> **This is a research report, not yet an installable release.** The numbers below come from the R10 engine, whose source is not in this repository yet. The code here belongs to the older R04 and R05 snapshots, so nobody can reproduce the R10 numbers from this repository today. [What is missing](#what-is-here-and-what-is-missing)
+> **Experimental.** The [complete engine source](r10/) is here, with build instructions. It compiles, but nobody has yet installed it on other machines. [What has and has not been tested](#what-is-here-and-what-is-missing)
 
 | | Result | Conditions |
 |---|---|---|
@@ -17,7 +17,7 @@ This project runs **Mistral 5 NemoChonk Flash 422B-A24B Preview** on two 128 GB 
 
 **Not ready for many users.** Memory is very tight, and problems remain when it runs short. They are listed in [known issues](docs/r10-known-issues.md).
 
-[Method and full results](docs/r10.md) · [Known issues](docs/r10-known-issues.md) · [Other projects](docs/comparison.md) · [Data](results/r10/) · [Version history](CHANGELOG.md) · [Source terms](NOTICE.md)
+[Build and run](r10/README.md) · [Method and full results](docs/r10.md) · [Known issues](docs/r10-known-issues.md) · [Other projects](docs/comparison.md) · [Data](results/r10/) · [Version history](CHANGELOG.md) · [Source terms](NOTICE.md)
 
 ## How close is it to the official engine?
 
@@ -60,11 +60,14 @@ Projects that use four systems, or quantize the weights further, are **faster fo
 
 | Part | State |
 |---|---|
-| R10 results, method and known issues | Here |
-| [Lossless weight packer](packing/) | Here, from R04. Its recorded output size equals that of the files R10 loads. This cleaned-up version has not yet been run on the full checkpoint |
-| [R04](engine_v4/) and [R05](engine_v5/) engines | Here, for reference. Much slower, and without the R10 fixes |
-| R10 engine | **Not here yet.** Machine-specific settings have to be removed first |
-| Installation from scratch by somebody else | **Never tested** |
+| [R10 engine](r10/) (build g4) | Complete source. Its GPU instructions are identical to those of the g4 build we tested |
+| [Front end](r10/README.md#4-start-the-front-end) | Installed from nothing and started. It uses Mistral's vLLM fork unchanged |
+| [Lossless weight packer](packing/) | From R04. Its recorded output size equals that of the files R10 loads. This cleaned-up version has **not yet been run** on the full checkpoint |
+| Two small helper files for speed | **Not included.** The engine works without them, but more slowly |
+| Installation by somebody else, start to finish | **Never tested** |
+| [R04](engine_v4/) and [R05](engine_v5/) engines | For reference only. Much slower, and without the R10 fixes |
+
+[Build and run R10](r10/README.md)
 
 You can check the published tables and the older data without a GPU or the model:
 

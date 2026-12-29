@@ -1,0 +1,22 @@
+[package]
+name = "nc422_llg"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+anyhow = "1"
+llguidance = { version = "=1.7.6", default-features = false, features = ["lark", "referencing", "ahash"] }
+toktrie = "=1.7.6"
+toktrie_tiktoken = "=1.7.6"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+debug = false
+
+# The published crate also builds a shared library, which needs an ARM linker. Same source (SHA-256 of the crate checked), only the line crate-type is changed.
+[patch.crates-io]
+llguidance = { path = "vendor/llguidance" }

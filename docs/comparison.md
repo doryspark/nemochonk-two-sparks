@@ -24,7 +24,7 @@ Figures come from each project's own page, read on **29 December 2026**. Prompts
 
 - **One user.** Four systems, or smaller weights, are faster.
 - **Long prompts.** We read about 1,570 tok/s at one million tokens. Four-system projects report 2,200 to 3,050 at 256K to 507K.
-- **Installation.** Several of them can be installed today. This one cannot.
+- **Installation.** Most build on vLLM and load the released weights directly. This one needs its own weight files, and nobody else has installed it yet.
 - **Repeated measurements.** BKF-Gitty reports ranges over six cold starts. Most of our speeds are single runs.
 - **Task coverage.** getrefined scores 130 tool-call cases and 120 coding tasks. We have no comparable test.
 

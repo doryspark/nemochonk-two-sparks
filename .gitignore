@@ -56,3 +56,12 @@ __pycache__/
 tmp/
 private/
 scratch/
+
+# R10: files that are downloaded, built or specific to one installation
+!r10/scripts/cluster.example.env
+/r10/official/
+/r10/build/
+/r10/park/
+/r10/lib/*.a
+/r10/lib/llg_c_src/vendor/
+/r10/lib/llg_c_src/target/
